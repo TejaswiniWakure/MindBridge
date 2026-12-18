@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Stress Reset",
+    "primaryDomain": "stress",
+    "duration": 15,
+    "phases": [
+      {
+        "title": "Phase 01 - Understand",
+        "startDay": 1,
+        "endDay": 3
+      },
+      {
+        "title": "Phase 02 - Build",
+        "startDay": 4,
+        "endDay": 10
+      },
+      {
+        "title": "Phase 03 - Consolidate",
+        "startDay": 11,
+        "endDay": 15
+      }
+    ]
+  }
+]

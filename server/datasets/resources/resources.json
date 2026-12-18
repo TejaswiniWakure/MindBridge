@@ -1,0 +1,24 @@
+[
+  {
+    "title": "5-Minute Grounding",
+    "description": "A quick exercise to center yourself.",
+    "type": "ACTIVITY",
+    "domains": ["anxiety", "stress"],
+    "patterns": ["morning", "crisis"],
+    "duration": "5 minutes",
+    "tags": ["mindfulness", "quick"],
+    "evidenceBasis": "CBT",
+    "active": true
+  },
+  {
+    "title": "Sleep Hygiene Basics",
+    "description": "Essential tips for a better night's sleep.",
+    "type": "READ",
+    "domains": ["sleep"],
+    "patterns": ["evening"],
+    "duration": "10 minutes",
+    "tags": ["education", "routine"],
+    "evidenceBasis": "CBT-I",
+    "active": true
+  }
+]
