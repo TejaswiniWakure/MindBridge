@@ -142,14 +142,14 @@ export const WellbeingSnapshot = () => {
           </div>
 
           {/* Section 2: Personalized Focus & Concern-Based Motivation */}
-          <div className="bg-[#0F172A] text-white rounded-3xl p-6 shadow-sm border border-[#0F172A] flex flex-col justify-between min-h-[350px]">
-            <div className="relative z-10 space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-white/60 font-bold tracking-widest uppercase text-[10px]">
-                  <Sparkles size={14} /> Personalized Focus & Motivation
+          <div className="bg-[#0F172A] text-white rounded-3xl p-6 shadow-sm border border-[#0F172A] flex flex-col justify-between min-h-[320px]">
+            <div className="relative z-10 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-slate-400 font-medium tracking-wider uppercase text-[10px]">
+                  <Sparkles size={12} /> Personalized Focus & Motivation
                 </div>
                 {motivationQuote?.label && (
-                  <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">
+                  <span className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10">
                     {motivationQuote.label}
                   </span>
                 )}
@@ -157,19 +157,19 @@ export const WellbeingSnapshot = () => {
 
               {personalization && (
                 <div>
-                  <div className="text-slate-400 text-[10px] mb-1 font-bold tracking-widest uppercase">
+                  <div className="text-slate-400 text-[10px] mb-0.5 font-medium tracking-wider uppercase">
                     Primary Focus Area
                   </div>
-                  <div className="text-xl font-bold text-white">
+                  <div className="text-lg font-semibold text-white tracking-tight">
                     {domainFormat(personalization.primaryDomain)}
                   </div>
 
                   {personalization.secondaryDomains?.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-2.5">
+                    <div className="flex flex-wrap gap-1.5 mt-2">
                       {personalization.secondaryDomains.map((d) => (
                         <span
                           key={d}
-                          className="bg-white/10 px-2.5 py-1 rounded-lg text-[11px] font-medium border border-white/15 text-slate-200"
+                          className="bg-white/10 px-2.5 py-0.5 rounded-md text-[10.5px] font-normal border border-white/10 text-slate-200"
                         >
                           {domainFormat(d)}
                         </span>
@@ -180,23 +180,23 @@ export const WellbeingSnapshot = () => {
               )}
 
               {/* Motivational Quote Card */}
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
-                <Quote size={18} className="text-slate-400" />
-                <p className="text-base md:text-lg font-medium text-white leading-relaxed">
-                  {motivationQuote?.text ||
-                    'You took a meaningful step by checking in on yourself today. Progress starts with one small, gentle habit.'}
+              <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-4 space-y-2.5">
+                <Quote size={14} className="text-slate-400" />
+                <p className="text-[13.5px] md:text-[14px] font-normal italic text-slate-100 leading-relaxed tracking-[0.01em]">
+                  “{motivationQuote?.text ||
+                    'You took a meaningful step by checking in on yourself today. Progress starts with one small, gentle habit.'}”
                 </p>
                 <div className="flex items-center justify-between pt-2 border-t border-white/10">
-                  <span className="text-[11px] text-slate-400 font-medium">
+                  <span className="text-[10px] text-slate-400 font-normal">
                     Tailored to your current focus
                   </span>
                   <button
                     type="button"
                     onClick={handleNextQuote}
                     disabled={refreshingQuote}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 hover:text-white transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-200 hover:text-white transition-colors disabled:opacity-50"
                   >
-                    <RefreshCw size={12} className={refreshingQuote ? 'animate-spin' : ''} />
+                    <RefreshCw size={11} className={refreshingQuote ? 'animate-spin' : ''} />
                     Another quote
                   </button>
                 </div>
@@ -206,9 +206,9 @@ export const WellbeingSnapshot = () => {
             <button
               type="button"
               onClick={() => navigate('/app/dashboard')}
-              className="w-full mt-6 bg-white text-[#0F172A] hover:bg-slate-100 rounded-xl py-3.5 text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="w-full mt-5 bg-white text-[#0F172A] hover:bg-slate-100 rounded-xl py-2.5 text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-2 shadow-sm"
             >
-              Continue to Dashboard <ArrowRight size={16} />
+              Continue to Dashboard <ArrowRight size={14} />
             </button>
           </div>
         </div>
