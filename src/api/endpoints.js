@@ -65,6 +65,7 @@ export const supportCircleAPI = {
   addMember: (data) => API.post('/support-circle/members', data),
   updateMember: (id, data) => API.put(`/support-circle/members/${id}`, data),
   removeMember: (id) => API.delete(`/support-circle/members/${id}`),
+  logActivity: (data) => API.post('/support-circle/activity', data),
 };
 
 export const professionalAPI = {

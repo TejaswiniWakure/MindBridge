@@ -171,6 +171,23 @@ const TABLES = [
       status VARCHAR(32),
       INDEX idx_ce_user (userId)
     `
+  },
+  {
+    name: 'support_circle_members',
+    extraCols: `
+      userId VARCHAR(64),
+      status VARCHAR(32),
+      INDEX idx_scm_user (userId)
+    `
+  },
+  {
+    name: 'support_circle_activities',
+    extraCols: `
+      userId VARCHAR(64),
+      memberId VARCHAR(64),
+      type VARCHAR(48),
+      INDEX idx_sca_user (userId)
+    `
   }
 ];
 
