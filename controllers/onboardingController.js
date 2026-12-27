@@ -4,7 +4,23 @@ const WellnessDiscovery = require('../models/WellnessDiscovery');
 
 exports.updateProfile = async (req, res) => {
   try {
-    const { preferredName, dateOfBirth, mobileNumber, gender } = req.body;
+    const { preferredName, dateOfBirth, mobileNumber, gender, name } = req.body;
+    let computedAge;
+    if (dateOfBirth) {
+      const dob = new Date(dateOfBirth);
+      if (isNaN(dob.getTime())) {
+        return res.status(400).json({ success: false, message: 'Please enter a valid date of birth.' });
+      }
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      if (age < 10) {
+        return res.status(400).json({ success: false, message: 'Mindwell is available for ages 10 and above.' });
+      }
+      computedAge = age;
+    }
+
     let profile = await UserProfile.findOne({ userId: req.user.id });
     if (!profile) {
       profile = new UserProfile({ userId: req.user.id });
@@ -15,7 +31,12 @@ exports.updateProfile = async (req, res) => {
     if (gender) profile.gender = gender;
     await profile.save();
 
-    await User.findByIdAndUpdate(req.user.id, { profileCompleted: true, preferredName, dateOfBirth });
+    const userUpdates = { profileCompleted: true };
+    if (name) userUpdates.name = name;
+    if (preferredName) userUpdates.preferredName = preferredName;
+    if (dateOfBirth) userUpdates.dateOfBirth = dateOfBirth;
+    if (computedAge !== undefined) userUpdates.age = computedAge;
+    await User.findByIdAndUpdate(req.user.id, userUpdates);
 
     res.json({ success: true, profile });
   } catch (err) { res.status(400).json({ success: false, message: err.message }); }

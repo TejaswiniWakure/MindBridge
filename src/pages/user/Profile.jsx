@@ -20,9 +20,22 @@ export const Profile = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
     setSuccess(false);
+
+    if (profile.dob) {
+      const dob = new Date(profile.dob);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      if (isNaN(dob.getTime()) || age < 10) {
+        setError('Mindwell is available for ages 10 and above.');
+        return;
+      }
+    }
+
+    setLoading(true);
 
     try {
       const payload = {

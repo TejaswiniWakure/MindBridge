@@ -3,6 +3,9 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 export const DOBSelector = ({ value, onChange, className }) => {
+  const maxDate = new Date();
+  maxDate.setFullYear(maxDate.getFullYear() - 10);
+
   return (
     <div className={`w-full ${className || ''}`}>
       <DatePicker
@@ -11,8 +14,9 @@ export const DOBSelector = ({ value, onChange, className }) => {
         showYearDropdown
         scrollableYearDropdown
         yearDropdownItemNumber={100}
-        maxDate={new Date()}
-        placeholderText="Select Date of Birth"
+        maxDate={maxDate}
+        openToDate={value ? new Date(value) : maxDate}
+        placeholderText="Select Date of Birth (min age 10)"
         className="w-full bg-[#F6F6F4] border border-[#DCDCDC] text-[#181818] px-4 py-3 rounded-lg focus:outline-none focus:border-[#202020] transition-all"
         dateFormat="dd/MM/yyyy"
       />

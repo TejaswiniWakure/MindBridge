@@ -91,16 +91,37 @@ export const Onboarding = () => {
     }
   };
 
+  const getAgeFromDOB = (dobStr) => {
+    if (!dobStr) return null;
+    const dob = new Date(dobStr);
+    if (isNaN(dob.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    return age;
+  };
+
+  const getMaxDobStr = () => {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() - 10);
+    return d.toISOString().split('T')[0];
+  };
+
   const handleNextProfile = async () => {
     if (!profile.preferredName || !profile.dateOfBirth || !profile.mobileNumber) {
       return addToast('Please fill all required fields.', 'error');
+    }
+    const age = getAgeFromDOB(profile.dateOfBirth);
+    if (age === null || age < 10) {
+      return addToast('Mindwell is available for ages 10 and above.', 'error');
     }
     setSaving(true);
     try {
       await onboardingAPI.updateProfile(profile);
       setStep(2);
     } catch (err) {
-      addToast('Failed to save profile.', 'error');
+      addToast(err?.response?.data?.message || 'Failed to save profile.', 'error');
     } finally {
       setSaving(false);
     }
@@ -185,7 +206,8 @@ export const Onboarding = () => {
             
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Date of Birth</label>
-              <input type="date" value={profile.dateOfBirth} onChange={e => setProfile({...profile, dateOfBirth: e.target.value})} className="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium text-gray-900" />
+              <input type="date" max={getMaxDobStr()} value={profile.dateOfBirth} onChange={e => setProfile({...profile, dateOfBirth: e.target.value})} className="w-full border border-gray-200 bg-gray-50 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium text-gray-900" />
+              <p className="text-[11px] text-gray-400 mt-1">Available for ages 10 and above.</p>
             </div>
 
             <div>
