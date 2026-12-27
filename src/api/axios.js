@@ -14,20 +14,26 @@ API.interceptors.request.use(config => {
   return config;
 });
 
-// Response interceptor: handle 401, try refresh
+// Response interceptor: handle 401 on protected routes, try refresh
 API.interceptors.response.use(
   response => response,
   async error => {
-    if (error.response?.status === 401) {
+    const reqUrl = error.config?.url || '';
+    const isAuthAttempt = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/register') || reqUrl.includes('/auth/refresh');
+
+    if (error.response?.status === 401 && !isAuthAttempt && !error.config?._retry) {
+      error.config._retry = true;
       try {
         const { data } = await axios.get(`${BASE_URL}/auth/refresh`, { withCredentials: true });
         localStorage.setItem('mindwell_token', data.token);
         error.config.headers.Authorization = `Bearer ${data.token}`;
-        return axios(error.config);
+        return API(error.config);
       } catch {
         localStorage.removeItem('mindwell_token');
         localStorage.removeItem('mindwell_user');
-        window.location.href = '/login';
+        if (window.location.pathname !== '/login') {
+          window.location.href = '/login';
+        }
       }
     }
     return Promise.reject(error);

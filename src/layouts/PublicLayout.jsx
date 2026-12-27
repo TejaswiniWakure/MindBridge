@@ -48,7 +48,8 @@ export const PublicLayout = () => {
         <Outlet />
       </main>
       
-      {/* SOLID DARK FOOTER TO MATCH HEADER */}
+      {/* SOLID DARK FOOTER — ONLY ON LANDING PAGE (/) */}
+      {isLanding && (
       <footer className="bg-[#0F172A] py-16 border-t border-gray-800 mt-auto text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -109,6 +110,7 @@ export const PublicLayout = () => {
           </div>
         </div>
       </footer>
+      )}
     </div>
   );
 };
